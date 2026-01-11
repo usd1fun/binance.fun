@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>binance.fun - Launch BNB Tokens Instantly</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #F3BA2F;
+            --secondary: #FCD535;
+            --accent: #FFEB3B;
+            --dark: #000000;
+            --darker: #0A0A0A;
+            --light: #FFFFFF;
+            --gray: #333333;
+            --border: #444444;
+        }
+
+        body {
+            font-family: 'Space Mono', monospace;
+            background: var(--dark);
+            color: var(--light);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Dynamic Background */
+        .bg-scene {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(243, 186, 47, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(252, 213, 53, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(255, 235, 59, 0.08) 0%, transparent 60%),
+                linear-gradient(180deg, #0A0A0A 0%, #000000 100%);
+        }
+
+        .beam {
+            position: fixed;
+            width: 1px;
+            height: 100%;
+            background: linear-gradient(180deg, transparent 0%, var(--primary) 50%, transparent 100%);
+            opacity: 0.15;
+            animation: slideBeam 8s linear infinite;
+        }
+
+        .beam:nth-child(1) { left: 15%; animation-delay: 0s; }
+        .beam:nth-child(2) { left: 35%; animation-delay: 2s; opacity: 0.1; }
+        .beam:nth-child(3) { left: 55%; animation-delay: 4s; }
+        .beam:nth-child(4) { left: 75%; animation-delay: 6s; opacity: 0.12; }
+        .beam:nth-child(5) { left: 85%; animation-delay: 3s; }
+
+        @keyframes slideBeam {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+
+        .grid-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(var(--border) 1px, transparent 1px),
+                linear-gradient(90deg, var(--border) 1px, transparent 1px);
+            background-size: 100px 100px;
+            opacity: 0.02;
+            z-index: -1;
+        }
+
+        /* Floating orbs */
+        .floating-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.3;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .orb-1 {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(243, 186, 47, 0.4) 0%, transparent 70%);
+            top: -200px;
+            right: -200px;
+            animation: floatOrb 20s ease-in-out infinite;
+        }
+
+        .orb-2 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(252, 213, 53, 0.3) 0%, transparent 70%);
+            bottom: -150px;
+            left: -150px;
+            animation: floatOrb 25s ease-in-out infinite reverse;
+        }
+
+        @keyframes floatOrb {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(50px, 50px) scale(1.1); }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 3rem;
+            background: rgba(10, 10, 10, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(243, 186, 47, 0.2);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            text-transform: lowercase;
+            letter-spacing: -0.02em;
+            position: relative;
+        }
+
+        .logo::after {
+            content: '.fun';
+            color: var(--light);
+            opacity: 0.6;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .connect-wallet {
+            padding: 0.75rem 1.8rem;
+            background: var(--primary);
+            color: var(--dark);
+            border: none;
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 30px;
+            letter-spacing: 0.05em;
+        }
+
+        .connect-wallet:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(243, 186, 47, 0.4);
+        }
+
+        .wallet-connected {
+            background: var(--light);
+            color: var(--dark);
+        }
+
+        /* Hero */
+        .hero {
+            padding: 200px 3rem 120px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: 7rem;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.03em;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            color: var(--light);
+            opacity: 0.8;
+            max-width: 700px;
+            margin-bottom: 3rem;
+            line-height: 1.8;
+        }
+
+        .cta-button {
+            padding: 1.2rem 3rem;
+            background: var(--primary);
+            color: var(--dark);
+            border: none;
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            font-size: 1rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 40px;
+            letter-spacing: 0.05em;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .cta-button:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(243, 186, 47, 0.4);
+        }
+
+        /* Sections */
+        section {
+            padding: 120px 3rem;
+            max-width: 1600px;
+            margin: 0 auto;
+            opacity: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: opacity 0.3s ease, max-height 0.3s ease;
+        }
+
+        section.active {
+            opacity: 1;
+            max-height: none;
+        }
+
+        #home-section,
+        #features-section {
+            opacity: 1;
+            max-height: none;
+        }
+
+        .section-header {
+            font-family: 'Syne', sans-serif;
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 4rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(243, 186, 47, 0.2);
+            padding: 3rem;
+            border-radius: 20px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-card:hover {
+            background: rgba(243, 186, 47, 0.05);
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(243, 186, 47, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .feature-text {
+            color: var(--light);
+            opacity: 0.8;
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        /* Token Creator */
+        .creator-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .creator-form {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(243, 186, 47, 0.2);
+            padding: 3rem;
+            border-radius: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.8rem;
+            color: var(--primary);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(243, 186, 47, 0.3);
+            border-radius: 10px;
+            color: var(--light);
+            font-family: 'Space Mono', monospace;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(243, 186, 47, 0.1);
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .image-upload-area {
+            border: 2px dashed rgba(243, 186, 47, 0.3);
+            border-radius: 15px;
+            padding: 3rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .image-upload-area:hover {
+            border-color: var(--primary);
+            background: rgba(243, 186, 47, 0.05);
+        }
+
+        .image-upload-area.has-image {
+            padding: 0;
+            height: 300px;
+            border-style: solid;
+        }
+
+        .upload-placeholder {
+            color: var(--light);
+            opacity: 0.6;
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .uploaded-image-preview {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 13px;
+        }
+
+        #image-upload {
+            display: none;
+        }
+
+        .platform-selector {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .platform-option {
+            padding: 1.5rem;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(243, 186, 47, 0.3);
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s ease;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .platform-option:hover {
+            border-color: var(--primary);
+            background: rgba(243, 186, 47, 0.1);
+        }
+
+        .platform-option.selected {
+            background: var(--primary);
+            color: var(--dark);
+            border-color: var(--primary);
+        }
+
+        .launch-button {
+            width: 100%;
+            padding: 1.5rem;
+            background: var(--primary);
+            color: var(--dark);
+            border: none;
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 15px;
+            letter-spacing: 0.05em;
+            margin-top: 2rem;
+        }
+
+        .launch-button:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(243, 186, 47, 0.4);
+        }
+
+        .launch-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Token Preview */
+        .token-preview {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(243, 186, 47, 0.2);
+            padding: 3rem;
+            border-radius: 20px;
+            position: sticky;
+            top: 120px;
+        }
+
+        .preview-header {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .preview-image-container {
+            width: 100%;
+            aspect-ratio: 1;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            font-size: 4rem;
+            overflow: hidden;
+            border: 1px solid rgba(243, 186, 47, 0.2);
+        }
+
+        .preview-name {
+            font-family: 'Syne', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            color: var(--light);
+        }
+
+        .preview-ticker {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            font-weight: 700;
+        }
+
+        .preview-stats {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .preview-stat {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(243, 186, 47, 0.1);
+        }
+
+        .preview-stat-label {
+            color: var(--light);
+            opacity: 0.6;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .preview-stat-value {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        /* Content Blocks */
+        .content-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .content-block {
+            margin-bottom: 4rem;
+        }
+
+        .content-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .content-text {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: var(--light);
+            opacity: 0.85;
+            margin-bottom: 1.5rem;
+        }
+
+        .highlight-box {
+            background: rgba(243, 186, 47, 0.1);
+            border-left: 4px solid var(--primary);
+            padding: 2rem;
+            margin: 2rem 0;
+            border-radius: 10px;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .tech-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(243, 186, 47, 0.2);
+            padding: 2rem;
+            border-radius: 15px;
+        }
+
+        .tech-card h4 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .network-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .network-stat-card {
+            background: rgba(243, 186, 47, 0.05);
+            border: 1px solid rgba(243, 186, 47, 0.2);
+            padding: 2.5rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .network-stat-value {
+            font-family: 'Syne', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .network-stat-label {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--light);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .network-stat-desc {
+            color: var(--light);
+            opacity: 0.7;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .creator-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .token-preview {
+                position: relative;
+                top: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 4rem;
+            }
+
+            nav {
+                padding: 1rem 1.5rem;
+            }
+
+            .nav-links {
+                gap: 1.5rem;
+            }
+
+            .nav-links a {
+                font-size: 0.8rem;
+            }
+
+            .section-header {
+                font-size: 2.5rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .platform-selector {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-scene">
+        <div class="beam"></div>
+        <div class="beam"></div>
+        <div class="beam"></div>
+        <div class="beam"></div>
+        <div class="beam"></div>
+        <div class="floating-orb orb-1"></div>
+        <div class="floating-orb orb-2"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo" onclick="showHome(); return false;">binance</a>
+            <ul class="nav-links">
+                <li><a onclick="showHome()">Home</a></li>
+                <li><a onclick="showCreator()">Create</a></li>
+                <li><a onclick="showLearn()">Learn</a></li>
+                <li><a onclick="showNetwork()">BSC Network</a></li>
+                <li><button class="connect-wallet" onclick="toggleLanguage()" id="lang-btn" style="background: rgba(243, 186, 47, 0.2); margin-right: 1rem;">🌐 CN</button></li>
+                <li><button class="connect-wallet" onclick="connectWallet()" id="wallet-btn">Connect Wallet</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section class="hero" id="home-section">
+        <h1>Launch BNB Tokens<br>Instantly</h1>
+        <p>The revolutionary platform that brought pump.fun mechanics to Binance Smart Chain. Create, launch, and earn creator fees on BNB tokens with instant liquidity and zero coding required.</p>
+        <button class="cta-button" onclick="showCreator()">Launch Your Token Now</button>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features-section">
+        <h2 class="section-header">Why binance.fun?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3 class="feature-title">Pump.fun V2 on BSC</h3>
+                <p class="feature-text">We've taken the proven pump.fun model and enhanced it for Binance Smart Chain. Launch tokens with automatic bonding curves, instant liquidity provision, and seamless DEX integration—all optimized for BNB's lightning-fast network.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3 class="feature-title">Creator Fee Mechanism</h3>
+                <p class="feature-text">Earn perpetual fees from your token's trading activity. Our advanced smart contract architecture automatically routes 0.5% of all trades back to token creators, providing sustainable passive income from your launches.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🚀</div>
+                <h3 class="feature-title">Instant BNB Deployment</h3>
+                <p class="feature-text">Deploy BEP-20 tokens in seconds with our streamlined launch interface. No smart contract knowledge required—just fill in your token details, upload an image, and deploy to BSC mainnet with a single transaction.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3 class="feature-title">Built-in Liquidity Locking</h3>
+                <p class="feature-text">Every token launch includes automatic liquidity locking on PancakeSwap. Our protocol ensures fair launch mechanics with locked liquidity pools, preventing rug pulls and building trader confidence.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3 class="feature-title">Real-time Analytics</h3>
+                <p class="feature-text">Track your token's performance with comprehensive on-chain analytics. Monitor trading volume, holder distribution, liquidity depth, and creator fee accumulation in real-time.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌐</div>
+                <h3 class="feature-title">BSC Network Power</h3>
+                <p class="feature-text">Leverage Binance Smart Chain's sub-second finality and minimal gas fees ($0.10-0.30 per transaction). Launch tokens that trade fast and cheap, making them accessible to global markets.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Token Creator Section -->
+    <section id="creator-section">
+        <h2 class="section-header">Create Your BNB Token</h2>
+        <div class="creator-container">
+            <div class="creator-form">
+                <div class="form-group">
+                    <label class="form-label">Token Name</label>
+                    <input type="text" id="token-name" class="form-input" placeholder="e.g., Moon Token" oninput="updatePreview()">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Token Ticker</label>
+                    <input type="text" id="token-ticker" class="form-input" placeholder="e.g., MOON" maxlength="10" oninput="updatePreview()">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Total Supply</label>
+                    <input type="number" id="token-supply" class="form-input" placeholder="e.g., 1000000000" oninput="updatePreview()">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Token Description</label>
+                    <textarea id="token-description" class="form-input form-textarea" placeholder="Describe your token's purpose and utility..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Token Image</label>
+                    <div class="image-upload-area" id="image-upload-area" onclick="document.getElementById('image-upload').click()">
+                        <div class="upload-placeholder" id="upload-placeholder">
+                            <div class="upload-icon">📷</div>
+                            <div>Click to upload image</div>
+                            <small style="opacity: 0.6;">PNG, JPG, GIF (Max 5MB)</small>
+                        </div>
+                    </div>
+                    <input type="file" id="image-upload" accept="image/*" onchange="handleImageUpload(event)">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Initial Buy Amount (BNB)</label>
+                    <input type="number" id="buy-amount" class="form-input" placeholder="e.g., 0.1" step="0.01" oninput="updatePreview()">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Launch Platform</label>
+                    <div class="platform-selector">
+                        <div class="platform-option" onclick="selectPlatform('pancake')">
+                            🥞 PancakeSwap
+                        </div>
+                        <div class="platform-option" onclick="selectPlatform('binance')">
+                            💎 Binance DEX
+                        </div>
+                        <div class="platform-option" onclick="selectPlatform('apeswap')">
+                            🦍 ApeSwap
+                        </div>
+                        <div class="platform-option" onclick="selectPlatform('biswap')">
+                            🔶 Biswap
+                        </div>
+                    </div>
+                </div>
+
+                <button class="launch-button" onclick="launchToken()" id="launch-btn" disabled>
+                    Connect Wallet to Launch
+                </button>
+            </div>
+
+            <div class="token-preview">
+                <div class="preview-header">Live Preview</div>
+                <div class="preview-image-container" id="preview-image">
+                    🪙
+                </div>
+                <div class="preview-name" id="preview-name">Token Name</div>
+                <div class="preview-ticker" id="preview-ticker">$TICKER</div>
+                <div class="preview-stats">
+                    <div class="preview-stat">
+                        <span class="preview-stat-label">Network</span>
+                        <span class="preview-stat-value">BSC</span>
+                    </div>
+                    <div class="preview-stat">
+                        <span class="preview-stat-label">Total Supply</span>
+                        <span class="preview-stat-value" id="preview-supply">0</span>
+                    </div>
+                    <div class="preview-stat">
+                        <span class="preview-stat-label">Initial Buy</span>
+                        <span class="preview-stat-value" id="preview-buy">0 BNB</span>
+                    </div>
+                    <div class="preview-stat">
+                        <span class="preview-stat-label">Platform</span>
+                        <span class="preview-stat-value" id="preview-platform">Not Selected</span>
+                    </div>
+                    <div class="preview-stat">
+                        <span class="preview-stat-label">Creator Fee</span>
+                        <span class="preview-stat-value">0.5%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Learn Section -->
+    <section id="learn-section">
+        <div class="content-container">
+            <h2 class="section-header">How It Works</h2>
+            
+            <div class="content-block">
+                <h3 class="content-title">The Evolution from Pump.fun to BSC</h3>
+                <p class="content-text">Pump.fun revolutionized token launches on Solana with its innovative bonding curve mechanism and fair launch principles. We've taken this proven model and rebuilt it from the ground up for Binance Smart Chain, enhancing it with additional features that leverage BSC's unique capabilities.</p>
+                <p class="content-text">Our platform combines pump.fun's simplicity with BSC's massive liquidity ecosystem, creating the ultimate token launch experience. Every token deployed through binance.fun is automatically integrated with PancakeSwap, the largest DEX on BSC with over $2B in daily trading volume.</p>
+            </div>
+
+            <div class="highlight-box">
+                <h4 style="color: var(--primary); margin-bottom: 1rem; font-family: 'Syne', sans-serif; font-size: 1.5rem;">Key Innovation: Perpetual Creator Fees</h4>
+                <p class="content-text" style="margin-bottom: 0;">Unlike traditional token launches where creators only profit from initial sales, binance.fun implements a sophisticated fee routing system. Token creators earn 0.5% of every trade, forever. This aligns long-term incentives between creators and communities, encouraging ongoing development and engagement.</p>
+            </div>
+
+            <div class="content-block">
+                <h3 class="content-title">Technical Architecture</h3>
+                <p class="content-text">Our smart contracts are built using Solidity 0.8.20+ with extensive security audits and gas optimizations. Each token launch deploys a custom BEP-20 contract that includes:</p>
+            </div>
+
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <h4>Bonding Curve Mathematics</h4>
+                    <p class="content-text">Automated market maker algorithm that establishes initial price discovery and provides instant liquidity for early traders without external LPs.</p>
+                </div>
+                <div class="tech-card">
+                    <h4>Fee Distribution Logic</h4>
+                    <p class="content-text">On-chain fee routing that automatically transfers 0.5% of trade volume to creator wallets while maintaining 0.25% platform sustainability fee.</p>
+                </div>
+                <div class="tech-card">
+                    <h4>Liquidity Migration</h4>
+                    <p class="content-text">When tokens reach market cap thresholds, bonding curve liquidity automatically migrates to PancakeSwap V2 with permanent locks.</p>
+                </div>
+                <div class="tech-card">
+                    <h4>Anti-Bot Mechanisms</h4>
+                    <p class="content-text">Built-in protections against sandwich attacks, MEV exploitation, and bot manipulation during the critical launch phase.</p>
+                </div>
+                <div class="tech-card">
+                    <h4>Metadata Standards</h4>
+                    <p class="content-text">Full ERC-20 metadata compliance with extended fields for social links, token descriptions, and image URIs stored on-chain.</p>
+                </div>
+                <div class="tech-card">
+                    <h4>Emergency Controls</h4>
+                    <p class="content-text">Creator-controlled pause mechanisms for security incidents, with time-locked admin functions to prevent rug pulls.</p>
+                </div>
+            </div>
+
+            <div class="content-block">
+                <h3 class="content-title">Launch Process Breakdown</h3>
+                <p class="content-text"><strong>Step 1: Token Configuration</strong> - Define your token parameters including name, ticker, total supply, and initial pricing. Upload custom imagery that will be permanently associated with your token contract.</p>
+                <p class="content-text"><strong>Step 2: Smart Contract Deployment</strong> - Our platform deploys a fully audited BEP-20 contract to BSC mainnet. The contract includes bonding curve logic, fee mechanisms, and metadata storage. Gas costs typically range from 0.02-0.05 BNB.</p>
+                <p class="content-text"><strong>Step 3: Initial Liquidity Provision</strong> - Your specified BNB amount is deposited into the bonding curve, establishing initial token price and market depth. This creates immediate tradability without waiting for external market makers.</p>
+                <p class="content-text"><strong>Step 4: Trading Activation</strong> - Token becomes live for trading. Early participants purchase from the bonding curve, with prices automatically adjusting based on supply/demand dynamics. Creator fees begin accumulating immediately.</p>
+                <p class="content-text"><strong>Step 5: Graduation to DEX</strong> - Upon reaching predetermined market cap milestone (default: 10,000 BNB), bonding curve liquidity automatically migrates to PancakeSwap with permanent locks. Token transitions to standard DEX trading while creator fees continue indefinitely.</p>
+            </div>
+
+            <div class="content-block">
+                <h3 class="content-title">Creator Fee Economics</h3>
+                <p class="content-text">The 0.5% creator fee is calculated on gross trade volume and distributed in real-time to creator wallets. For a token generating $1M in daily volume, creators earn $5,000 daily in passive fees.</p>
+                <p class="content-text">Fees accumulate in a claimable contract that creators can withdraw at any time. There are no vesting periods or lockups—creators have immediate access to earned fees. This creates powerful incentives for long-term token development and community building.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- BSC Network Section -->
+    <section id="network-section">
+        <div class="content-container">
+            <h2 class="section-header">Binance Smart Chain</h2>
+            
+            <div class="network-grid">
+                <div class="network-stat-card">
+                    <div class="network-stat-value">~3s</div>
+                    <div class="network-stat-label">Block Time</div>
+                    <p class="network-stat-desc">Fast finality for near-instant confirmations</p>
+                </div>
+                <div class="network-stat-card">
+                    <div class="network-stat-value">$0.10</div>
+                    <div class="network-stat-label">Avg Transaction Fee</div>
+                    <p class="network-stat-desc">Low costs make trading accessible to everyone</p>
+                </div>
+                <div class="network-stat-card">
+                    <div class="network-stat-value">2000+</div>
+                    <div class="network-stat-label">Peak TPS</div>
+                    <p class="network-stat-desc">High throughput for mass adoption</p>
+                </div>
+            </div>
+
+            <div class="content-block">
+                <h3 class="content-title">Why Binance Smart Chain?</h3>
+                <p class="content-text">Binance Smart Chain (BSC) is the world's largest EVM-compatible blockchain by total value locked, with over $5 billion in DeFi protocols. Built by Binance, the world's leading cryptocurrency exchange, BSC offers unparalleled liquidity access and institutional integration.</p>
+                <p class="content-text">BSC's dual-chain architecture allows seamless token transfers between BSC and Binance Chain, enabling instant access to centralized exchange listing opportunities. Tokens launched on BSC have a clear path to Binance.com listings through their native integration.</p>
+            </div>
+
+            <div class="content-block">
+                <h3 class="content-title">Network Performance & Scalability</h3>
+                <p class="content-text">BSC achieves 3-second block times through a Proof of Staked Authority (PoSA) consensus mechanism combining elements of PoA and DPoS. This unique design delivers 100x faster finality than Ethereum mainnet while maintaining decentralization across 21 active validators.</p>
+                <p class="content-text">The network processes over 10 million transactions daily with 99.9%+ uptime since launch in September 2020. Average gas costs remain under $0.30 even during peak congestion, making BSC the most cost-effective chain for high-frequency trading applications.</p>
+            </div>
+
+            <div class="content-block">
+                <h3 class="content-title">Ecosystem Integration</h3>
+                <p class="content-text">BSC hosts the largest DeFi ecosystem outside Ethereum, including PancakeSwap ($2B daily volume), Venus Protocol ($1.5B TVL), and hundreds of other protocols. Tokens launched on binance.fun immediately tap into this liquidity through automated DEX integrations.</p>
+                <p class="content-text">The BSC ecosystem includes robust infrastructure for token creators: cross-chain bridges to 20+ blockchains, integrated NFT marketplaces, launchpad platforms, and native wallet support from MetaMask, Trust Wallet, and Binance Chain Wallet.</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        let selectedPlatform = null;
+        let uploadedImage = null;
+        let walletConnected = false;
+        let currentLanguage = 'en';
+
+        // Translation object
+        const translations = {
+            en: {
+                // Navigation
+                navHome: 'Home',
+                navCreate: 'Create',
+                navLearn: 'Learn',
+                navNetwork: 'BSC Network',
+                connectWallet: 'Connect Wallet',
+                langBtn: '🌐 CN',
+                
+                // Hero
+                heroTitle: 'Launch BNB Tokens<br>Instantly',
+                heroSubtitle: 'The revolutionary platform that brought pump.fun mechanics to Binance Smart Chain. Create, launch, and earn creator fees on BNB tokens with instant liquidity and zero coding required.',
+                heroCta: 'Launch Your Token Now',
+                
+                // Features Section
+                featuresTitle: 'Why binance.fun?',
+                feature1Title: 'Pump.fun V2 on BSC',
+                feature1Text: 'We\'ve taken the proven pump.fun model and enhanced it for Binance Smart Chain. Launch tokens with automatic bonding curves, instant liquidity provision, and seamless DEX integration—all optimized for BNB\'s lightning-fast network.',
+                feature2Title: 'Creator Fee Mechanism',
+                feature2Text: 'Earn perpetual fees from your token\'s trading activity. Our advanced smart contract architecture automatically routes 0.5% of all trades back to token creators, providing sustainable passive income from your launches.',
+                feature3Title: 'Instant BNB Deployment',
+                feature3Text: 'Deploy BEP-20 tokens in seconds with our streamlined launch interface. No smart contract knowledge required—just fill in your token details, upload an image, and deploy to BSC mainnet with a single transaction.',
+                feature4Title: 'Built-in Liquidity Locking',
+                feature4Text: 'Every token launch includes automatic liquidity locking on PancakeSwap. Our protocol ensures fair launch mechanics with locked liquidity pools, preventing rug pulls and building trader confidence.',
+                feature5Title: 'Real-time Analytics',
+                feature5Text: 'Track your token\'s performance with comprehensive on-chain analytics. Monitor trading volume, holder distribution, liquidity depth, and creator fee accumulation in real-time.',
+                feature6Title: 'BSC Network Power',
+                feature6Text: 'Leverage Binance Smart Chain\'s sub-second finality and minimal gas fees ($0.10-0.30 per transaction). Launch tokens that trade fast and cheap, making them accessible to global markets.',
+                
+                // Creator Section
+                creatorTitle: 'Create Your BNB Token',
+                labelTokenName: 'Token Name',
+                labelTokenTicker: 'Token Ticker',
+                labelTotalSupply: 'Total Supply',
+                labelDescription: 'Token Description',
+                labelTokenImage: 'Token Image',
+                labelInitialBuy: 'Initial Buy Amount (BNB)',
+                labelPlatform: 'Launch Platform',
+                placeholderName: 'e.g., Moon Token',
+                placeholderTicker: 'e.g., MOON',
+                placeholderSupply: 'e.g., 1000000000',
+                placeholderDescription: 'Describe your token\'s purpose and utility...',
+                placeholderBuy: 'e.g., 0.1',
+                uploadText: 'Click to upload image',
+                uploadSubtext: 'PNG, JPG, GIF (Max 5MB)',
+                launchButton: 'Launch Token on BSC',
+                launchButtonDisabled: 'Connect Wallet to Launch',
+                previewHeader: 'Live Preview',
+                previewNetwork: 'Network',
+                previewSupply: 'Total Supply',
+                previewInitialBuy: 'Initial Buy',
+                previewPlatform: 'Platform',
+                previewCreatorFee: 'Creator Fee',
+                platformNotSelected: 'Not Selected',
+                
+                // Learn Section
+                learnTitle: 'How It Works',
+                learnSection1Title: 'The Evolution from Pump.fun to BSC',
+                learnSection1Text1: 'Pump.fun revolutionized token launches on Solana with its innovative bonding curve mechanism and fair launch principles. We\'ve taken this proven model and rebuilt it from the ground up for Binance Smart Chain, enhancing it with additional features that leverage BSC\'s unique capabilities.',
+                learnSection1Text2: 'Our platform combines pump.fun\'s simplicity with BSC\'s massive liquidity ecosystem, creating the ultimate token launch experience. Every token deployed through binance.fun is automatically integrated with PancakeSwap, the largest DEX on BSC with over $2B in daily trading volume.',
+                learnHighlightTitle: 'Key Innovation: Perpetual Creator Fees',
+                learnHighlightText: 'Unlike traditional token launches where creators only profit from initial sales, binance.fun implements a sophisticated fee routing system. Token creators earn 0.5% of every trade, forever. This aligns long-term incentives between creators and communities, encouraging ongoing development and engagement.',
+                learnSection2Title: 'Technical Architecture',
+                learnSection2Text: 'Our smart contracts are built using Solidity 0.8.20+ with extensive security audits and gas optimizations. Each token launch deploys a custom BEP-20 contract that includes:',
+                techCard1Title: 'Bonding Curve Mathematics',
+                techCard1Text: 'Automated market maker algorithm that establishes initial price discovery and provides instant liquidity for early traders without external LPs.',
+                techCard2Title: 'Fee Distribution Logic',
+                techCard2Text: 'On-chain fee routing that automatically transfers 0.5% of trade volume to creator wallets while maintaining 0.25% platform sustainability fee.',
+                techCard3Title: 'Liquidity Migration',
+                techCard3Text: 'When tokens reach market cap thresholds, bonding curve liquidity automatically migrates to PancakeSwap V2 with permanent locks.',
+                techCard4Title: 'Anti-Bot Mechanisms',
+                techCard4Text: 'Built-in protections against sandwich attacks, MEV exploitation, and bot manipulation during the critical launch phase.',
+                techCard5Title: 'Metadata Standards',
+                techCard5Text: 'Full ERC-20 metadata compliance with extended fields for social links, token descriptions, and image URIs stored on-chain.',
+                techCard6Title: 'Emergency Controls',
+                techCard6Text: 'Creator-controlled pause mechanisms for security incidents, with time-locked admin functions to prevent rug pulls.',
+                learnSection3Title: 'Launch Process Breakdown',
+                learnSection3Text1: '<strong>Step 1: Token Configuration</strong> - Define your token parameters including name, ticker, total supply, and initial pricing. Upload custom imagery that will be permanently associated with your token contract.',
+                learnSection3Text2: '<strong>Step 2: Smart Contract Deployment</strong> - Our platform deploys a fully audited BEP-20 contract to BSC mainnet. The contract includes bonding curve logic, fee mechanisms, and metadata storage. Gas costs typically range from 0.02-0.05 BNB.',
+                learnSection3Text3: '<strong>Step 3: Initial Liquidity Provision</strong> - Your specified BNB amount is deposited into the bonding curve, establishing initial token price and market depth. This creates immediate tradability without waiting for external market makers.',
+                learnSection3Text4: '<strong>Step 4: Trading Activation</strong> - Token becomes live for trading. Early participants purchase from the bonding curve, with prices automatically adjusting based on supply/demand dynamics. Creator fees begin accumulating immediately.',
+                learnSection3Text5: '<strong>Step 5: Graduation to DEX</strong> - Upon reaching predetermined market cap milestone (default: 10,000 BNB), bonding curve liquidity automatically migrates to PancakeSwap with permanent locks. Token transitions to standard DEX trading while creator fees continue indefinitely.',
+                learnSection4Title: 'Creator Fee Economics',
+                learnSection4Text1: 'The 0.5% creator fee is calculated on gross trade volume and distributed in real-time to creator wallets. For a token generating $1M in daily volume, creators earn $5,000 daily in passive fees.',
+                learnSection4Text2: 'Fees accumulate in a claimable contract that creators can withdraw at any time. There are no vesting periods or lockups—creators have immediate access to earned fees. This creates powerful incentives for long-term token development and community building.',
+                
+                // Network Section
+                networkTitle: 'Binance Smart Chain',
+                networkStat1Value: '~3s',
+                networkStat1Label: 'Block Time',
+                networkStat1Desc: 'Fast finality for near-instant confirmations',
+                networkStat2Value: '$0.10',
+                networkStat2Label: 'Avg Transaction Fee',
+                networkStat2Desc: 'Low costs make trading accessible to everyone',
+                networkStat3Value: '2000+',
+                networkStat3Label: 'Peak TPS',
+                networkStat3Desc: 'High throughput for mass adoption',
+                networkSection1Title: 'Why Binance Smart Chain?',
+                networkSection1Text1: 'Binance Smart Chain (BSC) is the world\'s largest EVM-compatible blockchain by total value locked, with over $5 billion in DeFi protocols. Built by Binance, the world\'s leading cryptocurrency exchange, BSC offers unparalleled liquidity access and institutional integration.',
+                networkSection1Text2: 'BSC\'s dual-chain architecture allows seamless token transfers between BSC and Binance Chain, enabling instant access to centralized exchange listing opportunities. Tokens launched on BSC have a clear path to Binance.com listings through their native integration.',
+                networkSection2Title: 'Network Performance & Scalability',
+                networkSection2Text1: 'BSC achieves 3-second block times through a Proof of Staked Authority (PoSA) consensus mechanism combining elements of PoA and DPoS. This unique design delivers 100x faster finality than Ethereum mainnet while maintaining decentralization across 21 active validators.',
+                networkSection2Text2: 'The network processes over 10 million transactions daily with 99.9%+ uptime since launch in September 2020. Average gas costs remain under $0.30 even during peak congestion, making BSC the most cost-effective chain for high-frequency trading applications.',
+                networkSection3Title: 'Ecosystem Integration',
+                networkSection3Text1: 'BSC hosts the largest DeFi ecosystem outside Ethereum, including PancakeSwap ($2B daily volume), Venus Protocol ($1.5B TVL), and hundreds of other protocols. Tokens launched on binance.fun immediately tap into this liquidity through automated DEX integrations.',
+                networkSection3Text2: 'The BSC ecosystem includes robust infrastructure for token creators: cross-chain bridges to 20+ blockchains, integrated NFT marketplaces, launchpad platforms, and native wallet support from MetaMask, Trust Wallet, and Binance Chain Wallet.',
+            },
+            cn: {
+                // Navigation
+                navHome: '首页',
+                navCreate: '创建',
+                navLearn: '学习',
+                navNetwork: 'BSC 网络',
+                connectWallet: '连接钱包',
+                langBtn: '🌐 EN',
+                
+                // Hero
+                heroTitle: '即刻发行<br>BNB 代币',
+                heroSubtitle: '革命性平台将 pump.fun 机制引入币安智能链。创建、发行 BNB 代币并赚取创作者费用，即时流动性，无需编程。',
+                heroCta: '立即发行您的代币',
+                
+                // Features Section
+                featuresTitle: '为什么选择 binance.fun？',
+                feature1Title: 'BSC 上的 Pump.fun V2',
+                feature1Text: '我们将经过验证的 pump.fun 模型进行了增强，专为币安智能链打造。发行具有自动联合曲线、即时流动性供应和无缝 DEX 集成的代币——全部针对 BNB 的闪电般快速网络进行了优化。',
+                feature2Title: '创作者费用机制',
+                feature2Text: '从代币的交易活动中赚取永久费用。我们先进的智能合约架构自动将所有交易的 0.5% 返还给代币创建者，为您的发行提供可持续的被动收入。',
+                feature3Title: '即时 BNB 部署',
+                feature3Text: '通过我们简化的发行界面在几秒钟内部署 BEP-20 代币。无需智能合约知识——只需填写您的代币详细信息，上传图片，然后通过单笔交易部署到 BSC 主网。',
+                feature4Title: '内置流动性锁定',
+                feature4Text: '每次代币发行都包括在 PancakeSwap 上的自动流动性锁定。我们的协议确保公平发行机制与锁定的流动性池，防止跑路并建立交易者信心。',
+                feature5Title: '实时分析',
+                feature5Text: '通过全面的链上分析跟踪您代币的表现。实时监控交易量、持有者分布、流动性深度和创作者费用累积。',
+                feature6Title: 'BSC 网络强大性能',
+                feature6Text: '利用币安智能链的亚秒级最终确认和最低的 Gas 费用（每笔交易 $0.10-0.30）。发行交易快速且便宜的代币，使其可供全球市场使用。',
+                
+                // Creator Section
+                creatorTitle: '创建您的 BNB 代币',
+                labelTokenName: '代币名称',
+                labelTokenTicker: '代币代号',
+                labelTotalSupply: '总供应量',
+                labelDescription: '代币描述',
+                labelTokenImage: '代币图片',
+                labelInitialBuy: '初始购买金额 (BNB)',
+                labelPlatform: '发行平台',
+                placeholderName: '例如：月球代币',
+                placeholderTicker: '例如：MOON',
+                placeholderSupply: '例如：1000000000',
+                placeholderDescription: '描述您代币的目的和用途...',
+                placeholderBuy: '例如：0.1',
+                uploadText: '点击上传图片',
+                uploadSubtext: 'PNG、JPG、GIF（最大 5MB）',
+                launchButton: '在 BSC 上发行代币',
+                launchButtonDisabled: '连接钱包以发行',
+                previewHeader: '实时预览',
+                previewNetwork: '网络',
+                previewSupply: '总供应量',
+                previewInitialBuy: '初始购买',
+                previewPlatform: '平台',
+                previewCreatorFee: '创作者费用',
+                platformNotSelected: '未选择',
+                
+                // Learn Section
+                learnTitle: '工作原理',
+                learnSection1Title: '从 Pump.fun 到 BSC 的演进',
+                learnSection1Text1: 'Pump.fun 通过其创新的联合曲线机制和公平发行原则彻底改变了 Solana 上的代币发行。我们从头开始重建了这个经过验证的模型，专为币安智能链打造，增强了利用 BSC 独特功能的附加特性。',
+                learnSection1Text2: '我们的平台将 pump.fun 的简单性与 BSC 庞大的流动性生态系统相结合，创造了终极代币发行体验。通过 binance.fun 部署的每个代币都会自动与 PancakeSwap 集成，这是 BSC 上最大的 DEX，日交易量超过 20 亿美元。',
+                learnHighlightTitle: '关键创新：永久创作者费用',
+                learnHighlightText: '与传统代币发行中创建者仅从初始销售中获利不同，binance.fun 实施了复杂的费用路由系统。代币创建者永久赚取每笔交易的 0.5%。这使创建者和社区之间的长期激励保持一致，鼓励持续开发和参与。',
+                learnSection2Title: '技术架构',
+                learnSection2Text: '我们的智能合约使用 Solidity 0.8.20+ 构建，经过广泛的安全审计和 Gas 优化。每次代币发行都会部署一个自定义 BEP-20 合约，其中包括：',
+                techCard1Title: '联合曲线数学',
+                techCard1Text: '自动做市商算法，建立初始价格发现，并为早期交易者提供即时流动性，无需外部 LP。',
+                techCard2Title: '费用分配逻辑',
+                techCard2Text: '链上费用路由，自动将交易量的 0.5% 转移到创建者钱包，同时维持 0.25% 的平台可持续性费用。',
+                techCard3Title: '流动性迁移',
+                techCard3Text: '当代币达到市值阈值时，联合曲线流动性会自动迁移到 PancakeSwap V2 并永久锁定。',
+                techCard4Title: '反机器人机制',
+                techCard4Text: '内置保护，防止夹心攻击、MEV 利用和关键发行阶段的机器人操纵。',
+                techCard5Title: '元数据标准',
+                techCard5Text: '完全符合 ERC-20 元数据，具有社交链接、代币描述和链上存储的图像 URI 的扩展字段。',
+                techCard6Title: '紧急控制',
+                techCard6Text: '创建者控制的暂停机制用于安全事件，具有时间锁定的管理功能以防止跑路。',
+                learnSection3Title: '发行流程细分',
+                learnSection3Text1: '<strong>第 1 步：代币配置</strong> - 定义您的代币参数，包括名称、代号、总供应量和初始定价。上传将永久与您的代币合约关联的自定义图像。',
+                learnSection3Text2: '<strong>第 2 步：智能合约部署</strong> - 我们的平台将完全审计的 BEP-20 合约部署到 BSC 主网。合约包括联合曲线逻辑、费用机制和元数据存储。Gas 成本通常在 0.02-0.05 BNB 之间。',
+                learnSection3Text3: '<strong>第 3 步：初始流动性提供</strong> - 您指定的 BNB 金额存入联合曲线，建立初始代币价格和市场深度。这创造了即时可交易性，无需等待外部做市商。',
+                learnSection3Text4: '<strong>第 4 步：交易激活</strong> - 代币开始实时交易。早期参与者从联合曲线购买，价格根据供需动态自动调整。创作者费用立即开始累积。',
+                learnSection3Text5: '<strong>第 5 步：毕业到 DEX</strong> - 达到预定市值里程碑（默认：10,000 BNB）后，联合曲线流动性会自动迁移到 PancakeSwap 并永久锁定。代币过渡到标准 DEX 交易，而创作者费用无限期继续。',
+                learnSection4Title: '创作者费用经济学',
+                learnSection4Text1: '0.5% 的创作者费用根据总交易量计算，并实时分配到创建者钱包。对于产生每日 100 万美元交易量的代币，创建者每天可赚取 5,000 美元的被动费用。',
+                learnSection4Text2: '费用累积在可索取的合约中，创建者可以随时提取。没有归属期或锁定期——创建者可以立即获得赚取的费用。这为长期代币开发和社区建设创造了强大的激励。',
+                
+                // Network Section
+                networkTitle: '币安智能链',
+                networkStat1Value: '~3秒',
+                networkStat1Label: '区块时间',
+                networkStat1Desc: '快速最终确认，几乎即时确认',
+                networkStat2Value: '$0.10',
+                networkStat2Label: '平均交易费',
+                networkStat2Desc: '低成本使每个人都可以交易',
+                networkStat3Value: '2000+',
+                networkStat3Label: '峰值 TPS',
+                networkStat3Desc: '高吞吐量实现大规模采用',
+                networkSection1Title: '为什么选择币安智能链？',
+                networkSection1Text1: '币安智能链（BSC）是按总锁定价值计算的世界上最大的 EVM 兼容区块链，DeFi 协议中锁定了超过 50 亿美元。BSC 由世界领先的加密货币交易所币安构建，提供无与伦比的流动性访问和机构整合。',
+                networkSection1Text2: 'BSC 的双链架构允许 BSC 和币安链之间无缝的代币转移，实现即时访问中心化交易所上市机会。在 BSC 上发行的代币通过其原生集成拥有通往 Binance.com 上市的清晰路径。',
+                networkSection2Title: '网络性能和可扩展性',
+                networkSection2Text1: 'BSC 通过结合 PoA 和 DPoS 元素的权益证明权威（PoSA）共识机制实现 3 秒区块时间。这种独特的设计提供比以太坊主网快 100 倍的最终确认，同时在 21 个活跃验证器之间保持去中心化。',
+                networkSection2Text2: '该网络自 2020 年 9 月推出以来，每天处理超过 1000 万笔交易，正常运行时间达 99.9%+。即使在高峰拥堵期间，平均 Gas 成本仍保持在 0.30 美元以下，使 BSC 成为高频交易应用程序最具成本效益的链。',
+                networkSection3Title: '生态系统集成',
+                networkSection3Text1: 'BSC 拥有以太坊之外最大的 DeFi 生态系统，包括 PancakeSwap（每日 20 亿美元交易量）、Venus Protocol（15 亿美元 TVL）以及数百个其他协议。在 binance.fun 上发行的代币通过自动 DEX 集成立即利用这种流动性。',
+                networkSection3Text2: 'BSC 生态系统包括为代币创建者提供强大的基础设施：跨链桥接到 20 多个区块链、集成的 NFT 市场、启动平台，以及来自 MetaMask、Trust Wallet 和币安链钱包的原生钱包支持。',
+            }
+        };
+
+        function toggleLanguage() {
+            currentLanguage = currentLanguage === 'en' ? 'cn' : 'en';
+            updateLanguage();
+        }
+
+        function updateLanguage() {
+            const t = translations[currentLanguage];
+            
+            // Update navigation
+            document.querySelector('.nav-links a[onclick="showHome()"]').textContent = t.navHome;
+            document.querySelector('.nav-links a[onclick="showCreator()"]').textContent = t.navCreate;
+            document.querySelector('.nav-links a[onclick="showLearn()"]').textContent = t.navLearn;
+            document.querySelector('.nav-links a[onclick="showNetwork()"]').textContent = t.navNetwork;
+            document.getElementById('lang-btn').textContent = t.langBtn;
+            
+            if (!walletConnected) {
+                document.getElementById('wallet-btn').textContent = t.connectWallet;
+            }
+            
+            // Update hero
+            document.querySelector('.hero h1').innerHTML = t.heroTitle;
+            document.querySelector('.hero p').textContent = t.heroSubtitle;
+            document.querySelector('.hero .cta-button').textContent = t.heroCta;
+            
+            // Update features section
+            document.querySelector('#features-section .section-header').textContent = t.featuresTitle;
+            const featureTitles = document.querySelectorAll('.feature-title');
+            const featureTexts = document.querySelectorAll('.feature-text');
+            
+            featureTitles[0].textContent = t.feature1Title;
+            featureTexts[0].textContent = t.feature1Text;
+            featureTitles[1].textContent = t.feature2Title;
+            featureTexts[1].textContent = t.feature2Text;
+            featureTitles[2].textContent = t.feature3Title;
+            featureTexts[2].textContent = t.feature3Text;
+            featureTitles[3].textContent = t.feature4Title;
+            featureTexts[3].textContent = t.feature4Text;
+            featureTitles[4].textContent = t.feature5Title;
+            featureTexts[4].textContent = t.feature5Text;
+            featureTitles[5].textContent = t.feature6Title;
+            featureTexts[5].textContent = t.feature6Text;
+            
+            // Update creator section
+            document.querySelector('#creator-section .section-header').textContent = t.creatorTitle;
+            document.querySelectorAll('.form-label')[0].textContent = t.labelTokenName;
+            document.querySelectorAll('.form-label')[1].textContent = t.labelTokenTicker;
+            document.querySelectorAll('.form-label')[2].textContent = t.labelTotalSupply;
+            document.querySelectorAll('.form-label')[3].textContent = t.labelDescription;
+            document.querySelectorAll('.form-label')[4].textContent = t.labelTokenImage;
+            document.querySelectorAll('.form-label')[5].textContent = t.labelInitialBuy;
+            document.querySelectorAll('.form-label')[6].textContent = t.labelPlatform;
+            
+            document.getElementById('token-name').placeholder = t.placeholderName;
+            document.getElementById('token-ticker').placeholder = t.placeholderTicker;
+            document.getElementById('token-supply').placeholder = t.placeholderSupply;
+            document.getElementById('token-description').placeholder = t.placeholderDescription;
+            document.getElementById('buy-amount').placeholder = t.placeholderBuy;
+            
+            const uploadPlaceholder = document.getElementById('upload-placeholder');
+            if (uploadPlaceholder && uploadPlaceholder.querySelector('div:nth-child(2)')) {
+                uploadPlaceholder.querySelector('div:nth-child(2)').textContent = t.uploadText;
+                uploadPlaceholder.querySelector('small').textContent = t.uploadSubtext;
+            }
+            
+            const launchBtn = document.getElementById('launch-btn');
+            if (walletConnected) {
+                launchBtn.textContent = t.launchButton;
+            } else {
+                launchBtn.textContent = t.launchButtonDisabled;
+            }
+            
+            document.querySelector('.preview-header').textContent = t.previewHeader;
+            const previewLabels = document.querySelectorAll('.preview-stat-label');
+            previewLabels[0].textContent = t.previewNetwork;
+            previewLabels[1].textContent = t.previewSupply;
+            previewLabels[2].textContent = t.previewInitialBuy;
+            previewLabels[3].textContent = t.previewPlatform;
+            previewLabels[4].textContent = t.previewCreatorFee;
+            
+            // Update learn section
+            const learnSection = document.getElementById('learn-section');
+            if (learnSection) {
+                learnSection.querySelector('.section-header').textContent = t.learnTitle;
+                const contentTitles = learnSection.querySelectorAll('.content-title');
+                const contentTexts = learnSection.querySelectorAll('.content-text');
+                
+                contentTitles[0].textContent = t.learnSection1Title;
+                contentTexts[0].textContent = t.learnSection1Text1;
+                contentTexts[1].textContent = t.learnSection1Text2;
+                
+                learnSection.querySelector('.highlight-box h4').textContent = t.learnHighlightTitle;
+                learnSection.querySelector('.highlight-box .content-text').textContent = t.learnHighlightText;
+                
+                contentTitles[1].textContent = t.learnSection2Title;
+                contentTexts[2].textContent = t.learnSection2Text;
+                
+                const techCards = learnSection.querySelectorAll('.tech-card');
+                techCards[0].querySelector('h4').textContent = t.techCard1Title;
+                techCards[0].querySelector('.content-text').textContent = t.techCard1Text;
+                techCards[1].querySelector('h4').textContent = t.techCard2Title;
+                techCards[1].querySelector('.content-text').textContent = t.techCard2Text;
+                techCards[2].querySelector('h4').textContent = t.techCard3Title;
+                techCards[2].querySelector('.content-text').textContent = t.techCard3Text;
+                techCards[3].querySelector('h4').textContent = t.techCard4Title;
+                techCards[3].querySelector('.content-text').textContent = t.techCard4Text;
+                techCards[4].querySelector('h4').textContent = t.techCard5Title;
+                techCards[4].querySelector('.content-text').textContent = t.techCard5Text;
+                techCards[5].querySelector('h4').textContent = t.techCard6Title;
+                techCards[5].querySelector('.content-text').textContent = t.techCard6Text;
+                
+                contentTitles[2].textContent = t.learnSection3Title;
+                contentTexts[3].innerHTML = t.learnSection3Text1;
+                contentTexts[4].innerHTML = t.learnSection3Text2;
+                contentTexts[5].innerHTML = t.learnSection3Text3;
+                contentTexts[6].innerHTML = t.learnSection3Text4;
+                contentTexts[7].innerHTML = t.learnSection3Text5;
+                
+                contentTitles[3].textContent = t.learnSection4Title;
+                contentTexts[8].textContent = t.learnSection4Text1;
+                contentTexts[9].textContent = t.learnSection4Text2;
+            }
+            
+            // Update network section
+            const networkSection = document.getElementById('network-section');
+            if (networkSection) {
+                networkSection.querySelector('.section-header').textContent = t.networkTitle;
+                
+                const networkStats = networkSection.querySelectorAll('.network-stat-card');
+                networkStats[0].querySelector('.network-stat-value').textContent = t.networkStat1Value;
+                networkStats[0].querySelector('.network-stat-label').textContent = t.networkStat1Label;
+                networkStats[0].querySelector('.network-stat-desc').textContent = t.networkStat1Desc;
+                networkStats[1].querySelector('.network-stat-value').textContent = t.networkStat2Value;
+                networkStats[1].querySelector('.network-stat-label').textContent = t.networkStat2Label;
+                networkStats[1].querySelector('.network-stat-desc').textContent = t.networkStat2Desc;
+                networkStats[2].querySelector('.network-stat-value').textContent = t.networkStat3Value;
+                networkStats[2].querySelector('.network-stat-label').textContent = t.networkStat3Label;
+                networkStats[2].querySelector('.network-stat-desc').textContent = t.networkStat3Desc;
+                
+                const networkContentTitles = networkSection.querySelectorAll('.content-title');
+                const networkContentTexts = networkSection.querySelectorAll('.content-text');
+                
+                networkContentTitles[0].textContent = t.networkSection1Title;
+                networkContentTexts[0].textContent = t.networkSection1Text1;
+                networkContentTexts[1].textContent = t.networkSection1Text2;
+                networkContentTitles[1].textContent = t.networkSection2Title;
+                networkContentTexts[2].textContent = t.networkSection2Text1;
+                networkContentTexts[3].textContent = t.networkSection2Text2;
+                networkContentTitles[2].textContent = t.networkSection3Title;
+                networkContentTexts[4].textContent = t.networkSection3Text1;
+                networkContentTexts[5].textContent = t.networkSection3Text2;
+            }
+        }
+
+        function hideAllSections() {
+            document.getElementById('home-section').style.display = 'none';
+            document.getElementById('features-section').style.display = 'none';
+            document.getElementById('creator-section').classList.remove('active');
+            document.getElementById('learn-section').classList.remove('active');
+            document.getElementById('network-section').classList.remove('active');
+        }
+
+        function showCreator() {
+            hideAllSections();
+            document.getElementById('creator-section').classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function showHome() {
+            hideAllSections();
+            document.getElementById('home-section').style.display = 'block';
+            document.getElementById('features-section').style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+
+        function showLearn() {
+            hideAllSections();
+            document.getElementById('learn-section').classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function showNetwork() {
+            hideAllSections();
+            document.getElementById('network-section').classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        async function connectWallet() {
+            const btn = document.getElementById('wallet-btn');
+            const launchBtn = document.getElementById('launch-btn');
+            const t = translations[currentLanguage];
+            
+            if (walletConnected) {
+                // Disconnect
+                walletConnected = false;
+                btn.textContent = t.connectWallet;
+                btn.classList.remove('wallet-connected');
+                launchBtn.textContent = t.launchButtonDisabled;
+                launchBtn.disabled = true;
+                return;
+            }
+
+            // Check if MetaMask is installed
+            if (typeof window.ethereum !== 'undefined') {
+                try {
+                    // Request account access
+                    const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+                    
+                    // Check if on BSC network (chainId 56 for mainnet, 97 for testnet)
+                    const chainId = await window.ethereum.request({ method: 'eth_chainId' });
+                    
+                    if (chainId !== '0x38' && chainId !== '0x61') {
+                        // Switch to BSC Mainnet
+                        try {
+                            await window.ethereum.request({
+                                method: 'wallet_switchEthereumChain',
+                                params: [{ chainId: '0x38' }],
+                            });
+                        } catch (switchError) {
+                            // Chain not added, add it
+                            if (switchError.code === 4902) {
+                                await window.ethereum.request({
+                                    method: 'wallet_addEthereumChain',
+                                    params: [{
+                                        chainId: '0x38',
+                                        chainName: 'Binance Smart Chain',
+                                        nativeCurrency: {
+                                            name: 'BNB',
+                                            symbol: 'BNB',
+                                            decimals: 18
+                                        },
+                                        rpcUrls: ['https://bsc-dataseed.binance.org/'],
+                                        blockExplorerUrls: ['https://bscscan.com/']
+                                    }]
+                                });
+                            }
+                        }
+                    }
+                    
+                    walletConnected = true;
+                    const shortAddress = accounts[0].substring(0, 6) + '...' + accounts[0].substring(38);
+                    btn.textContent = shortAddress;
+                    btn.classList.add('wallet-connected');
+                    launchBtn.textContent = t.launchButton;
+                    launchBtn.disabled = false;
+                    
+                } catch (error) {
+                    console.error('Error connecting wallet:', error);
+                    alert(currentLanguage === 'cn' 
+                        ? '连接钱包时出错。请确保已安装 MetaMask 并重试。'
+                        : 'Error connecting wallet. Please make sure MetaMask is installed and try again.');
+                }
+            } else {
+                alert(currentLanguage === 'cn'
+                    ? '未检测到 MetaMask！\n\n请安装 MetaMask 以连接您的钱包：\n\n1. 访问 metamask.io\n2. 安装浏览器扩展\n3. 创建或导入钱包\n4. 返回 binance.fun\n\n支持的钱包：\n- MetaMask\n- Trust Wallet\n- 币安链钱包'
+                    : 'MetaMask not detected!\n\nPlease install MetaMask to connect your wallet:\n\n1. Visit metamask.io\n2. Install the browser extension\n3. Create or import a wallet\n4. Return to binance.fun\n\nSupported wallets:\n- MetaMask\n- Trust Wallet\n- Binance Chain Wallet');
+            }
+        }
+
+        function selectPlatform(platform) {
+            selectedPlatform = platform;
+            document.querySelectorAll('.platform-option').forEach(el => {
+                el.classList.remove('selected');
+            });
+            event.target.classList.add('selected');
+            updatePreview();
+        }
+
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                if (file.size > 5 * 1024 * 1024) {
+                    alert('Image size must be less than 5MB');
+                    return;
+                }
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    uploadedImage = e.target.result;
+                    const uploadArea = document.getElementById('image-upload-area');
+                    const placeholder = document.getElementById('upload-placeholder');
+                    const previewImage = document.getElementById('preview-image');
+                    
+                    uploadArea.classList.add('has-image');
+                    placeholder.innerHTML = `<img src="${e.target.result}" class="uploaded-image-preview" alt="Token Image">`;
+                    previewImage.style.backgroundImage = `url(${e.target.result})`;
+                    previewImage.style.backgroundSize = 'cover';
+                    previewImage.style.backgroundPosition = 'center';
+                    previewImage.innerHTML = '';
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function updatePreview() {
+            const name = document.getElementById('token-name').value || 'Token Name';
+            const ticker = document.getElementById('token-ticker').value || 'TICKER';
+            const supply = document.getElementById('token-supply').value || '0';
+            const buyAmount = document.getElementById('buy-amount').value || '0';
+
+            document.getElementById('preview-name').textContent = name;
+            document.getElementById('preview-ticker').textContent = '$' + ticker.toUpperCase();
+            document.getElementById('preview-supply').textContent = parseInt(supply || 0).toLocaleString();
+            document.getElementById('preview-buy').textContent = buyAmount + ' BNB';
+
+            if (selectedPlatform) {
+                const platformNames = {
+                    'pancake': 'PancakeSwap',
+                    'binance': 'Binance DEX',
+                    'apeswap': 'ApeSwap',
+                    'biswap': 'Biswap'
+                };
+                document.getElementById('preview-platform').textContent = platformNames[selectedPlatform];
+            }
+        }
+
+        function launchToken() {
+            if (!walletConnected) {
+                alert('Please connect your wallet first');
+                return;
+            }
+
+            const name = document.getElementById('token-name').value;
+            const ticker = document.getElementById('token-ticker').value;
+            const supply = document.getElementById('token-supply').value;
+            const description = document.getElementById('token-description').value;
+            const buyAmount = document.getElementById('buy-amount').value;
+
+            if (!name || !ticker || !supply || !selectedPlatform) {
+                alert('Please fill in all required fields and select a platform');
+                return;
+            }
+
+            if (!description) {
+                alert('Please add a token description');
+                return;
+            }
+
+            if (!uploadedImage) {
+                alert('Please upload a token image');
+                return;
+            }
+
+            const platformNames = {
+                'pancake': 'PancakeSwap',
+                'binance': 'Binance DEX',
+                'apeswap': 'ApeSwap',
+                'biswap': 'Biswap'
+            };
+
+            alert(`🚀 Token Launch Initiated on BSC
+
+Token Details:
+━━━━━━━━━━━━━━━━━━━━
+Name: ${name}
+Ticker: $${ticker}
+Supply: ${parseInt(supply).toLocaleString()}
+Network: Binance Smart Chain
+Platform: ${platformNames[selectedPlatform]}
+Initial Buy: ${buyAmount} BNB
+
+Features:
+━━━━━━━━━━━━━━━━━━━━
+✓ Automated bonding curve
+✓ 0.5% creator fee on all trades
+✓ Instant PancakeSwap integration
+✓ Locked liquidity protection
+✓ Anti-bot mechanisms
+
+Estimated Gas: 0.02-0.05 BNB
+
+Click OK to sign the transaction and deploy your token to BSC mainnet.`);
+        }
+
+        // Animate feature cards on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.feature-card, .tech-card, .network-stat-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Listen for account changes
+        if (typeof window.ethereum !== 'undefined') {
+            window.ethereum.on('accountsChanged', function (accounts) {
+                const t = translations[currentLanguage];
+                if (accounts.length === 0) {
+                    walletConnected = false;
+                    document.getElementById('wallet-btn').textContent = t.connectWallet;
+                    document.getElementById('wallet-btn').classList.remove('wallet-connected');
+                    document.getElementById('launch-btn').textContent = t.launchButtonDisabled;
+                    document.getElementById('launch-btn').disabled = true;
+                } else {
+                    const shortAddress = accounts[0].substring(0, 6) + '...' + accounts[0].substring(38);
+                    document.getElementById('wallet-btn').textContent = shortAddress;
+                }
+            });
+
+            window.ethereum.on('chainChanged', function (chainId) {
+                if (chainId !== '0x38' && chainId !== '0x61') {
+                    alert(currentLanguage === 'cn' 
+                        ? '请切换到币安智能链网络'
+                        : 'Please switch to Binance Smart Chain network');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
